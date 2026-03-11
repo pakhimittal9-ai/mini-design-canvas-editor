@@ -1,0 +1,341 @@
+/**
+ * Properties Panel - Compact Layout
+ * Colorful controls with rainbow sliders
+ */
+
+.properties-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  height: 100%;
+}
+
+.properties-panel h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-rainbow-red), var(--color-rainbow-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacing-xs);
+}
+
+.no-selection {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+  padding: var(--spacing-lg);
+}
+
+/* Property Sections */
+.property-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(248, 249, 255, 0.8));
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 2px;
+}
+
+/* Property Groups */
+.property-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.property-group label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* Text Inputs */
+.property-group input[type="text"],
+.property-group input[type="number"] {
+  padding: 6px var(--spacing-sm);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  background: white;
+  transition: all var(--transition-fast);
+}
+
+.property-group input[type="text"]:focus,
+.property-group input[type="number"]:focus {
+  outline: none;
+  border-color: var(--color-rainbow-blue);
+  box-shadow: 0 0 0 2px rgba(106, 130, 251, 0.1);
+}
+
+.property-group input.error {
+  border-color: #FF5F6D;
+}
+
+.error-message {
+  font-size: 0.7rem;
+  color: #FF5F6D;
+  font-weight: 500;
+}
+
+/* Compact Rainbow Sliders */
+.property-group input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, 
+    var(--color-rainbow-red) 0%, 
+    var(--color-rainbow-orange) 25%, 
+    var(--color-rainbow-mint) 50%, 
+    var(--color-rainbow-blue) 75%,
+    var(--color-rainbow-red) 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+.property-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--color-rainbow-blue);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  transition: all var(--transition-fast);
+}
+
+.property-group input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 8px rgba(106, 130, 251, 0.4);
+}
+
+.property-group input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.05);
+}
+
+.property-group input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--color-rainbow-blue);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  transition: all var(--transition-fast);
+}
+
+.property-group input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 8px rgba(106, 130, 251, 0.4);
+}
+
+/* Slider Values */
+.rotation-value,
+.opacity-value {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-rainbow-blue);
+  text-align: right;
+}
+
+/* Compact Color Picker */
+.color-input-wrapper {
+  display: flex;
+  gap: var(--spacing-xs);
+  align-items: center;
+}
+
+.color-picker {
+  width: 36px;
+  height: 36px;
+  border: 2px solid white;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  transition: all var(--transition-fast);
+}
+
+.color-picker:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.color-text {
+  flex: 1;
+  padding: 6px var(--spacing-sm);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-family: 'Monaco', 'Courier New', monospace;
+  background: white;
+  transition: all var(--transition-fast);
+}
+
+.color-text:focus {
+  outline: none;
+  border-color: var(--color-rainbow-blue);
+  box-shadow: 0 0 0 2px rgba(106, 130, 251, 0.1);
+}
+
+/* Compact Textarea */
+.text-input {
+  padding: 6px var(--spacing-sm);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-family: inherit;
+  background: white;
+  resize: vertical;
+  min-height: 60px;
+  transition: all var(--transition-fast);
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--color-rainbow-blue);
+  box-shadow: 0 0 0 2px rgba(106, 130, 251, 0.1);
+}
+
+/* Element Info Badge */
+.element-info {
+  display: flex;
+  gap: var(--spacing-xs);
+  padding: 6px var(--spacing-sm);
+  background: linear-gradient(135deg, var(--color-pastel-mint), var(--color-pastel-blue));
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.element-type {
+  padding: 2px var(--spacing-xs);
+  background: white;
+  border-radius: var(--radius-full);
+  color: var(--color-rainbow-blue);
+  text-transform: capitalize;
+}
+
+.element-id {
+  color: var(--color-text-secondary);
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: 0.65rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .properties-panel {
+    gap: var(--spacing-xs);
+  }
+  
+  .property-section {
+    padding: var(--spacing-xs);
+  }
+  
+  .color-picker {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+
+/* ============================================
+   Dark Theme - Enhanced
+   ============================================ */
+
+[data-theme="dark"] .properties-panel h3 {
+  background: linear-gradient(135deg, #FF6B9D, #7BFFC4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="dark"] .no-selection {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="dark"] .property-section {
+  background: linear-gradient(135deg, rgba(30, 30, 50, 0.9), rgba(20, 20, 40, 0.9));
+  border-color: rgba(123, 255, 196, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .section-title {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="dark"] .property-group label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="dark"] .property-group input[type="text"],
+[data-theme="dark"] .property-group input[type="number"] {
+  background: rgba(30, 30, 50, 0.95);
+  border-color: rgba(123, 255, 196, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] .property-group input[type="text"]:focus,
+[data-theme="dark"] .property-group input[type="number"]:focus {
+  border-color: #7BFFC4;
+  box-shadow: 0 0 0 2px rgba(123, 255, 196, 0.2);
+}
+
+[data-theme="dark"] .color-picker {
+  border-color: rgba(123, 255, 196, 0.3);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .color-picker:hover {
+  box-shadow: 0 2px 8px rgba(123, 255, 196, 0.3);
+}
+
+[data-theme="dark"] .color-text {
+  background: rgba(30, 30, 50, 0.95);
+  border-color: rgba(123, 255, 196, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] .color-text:focus {
+  border-color: #7BFFC4;
+  box-shadow: 0 0 0 2px rgba(123, 255, 196, 0.2);
+}
+
+[data-theme="dark"] .text-input {
+  background: rgba(30, 30, 50, 0.95);
+  border-color: rgba(123, 255, 196, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] .text-input:focus {
+  border-color: #7BFFC4;
+  box-shadow: 0 0 0 2px rgba(123, 255, 196, 0.2);
+}
+
+[data-theme="dark"] .element-info {
+  background: linear-gradient(135deg, rgba(123, 255, 196, 0.15), rgba(107, 143, 232, 0.15));
+  border: 1px solid rgba(123, 255, 196, 0.2);
+}
+
+[data-theme="dark"] .element-type {
+  background: rgba(30, 30, 50, 0.95);
+  color: #7BFFC4;
+}
+
+[data-theme="dark"] .element-id {
+  color: rgba(255, 255, 255, 0.6);
+}

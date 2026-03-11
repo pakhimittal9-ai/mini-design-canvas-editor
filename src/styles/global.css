@@ -1,0 +1,316 @@
+/**
+ * CANVAPRO - Rainbow Creative Theme
+ * Vibrant, playful design inspired by modern creative tools
+ */
+
+/* ============================================
+   CSS Reset & Base Styles
+   ============================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Rainbow Gradient Colors */
+  --color-rainbow-red: #FF5F6D;
+  --color-rainbow-orange: #FFC371;
+  --color-rainbow-mint: #47E5BC;
+  --color-rainbow-blue: #6A82FB;
+  
+  /* Pastel Colors */
+  --color-pastel-blue: #A1C4FD;
+  --color-pastel-pink: #FFDEE9;
+  --color-pastel-mint: #C2FFD8;
+  --color-pastel-purple: #E0C3FC;
+  --color-pastel-yellow: #FFF9C4;
+  
+  /* Background */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F8F9FF;
+  --color-surface: rgba(255, 255, 255, 0.9);
+  --color-surface-light: rgba(255, 255, 255, 0.7);
+  
+  /* Text Colors */
+  --color-text-primary: #2D3748;
+  --color-text-secondary: #4A5568;
+  --color-text-muted: #718096;
+  
+  /* Border & Divider */
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-divider: rgba(0, 0, 0, 0.05);
+  
+  /* Shadows - Soft & Colorful */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.15);
+  --shadow-rainbow: 0 8px 32px rgba(255, 95, 109, 0.3);
+  --shadow-colorful: 0 4px 20px rgba(106, 130, 251, 0.25);
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  
+  /* Border Radius - Very Rounded */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+  
+  /* Transitions - Bouncy */
+  --transition-fast: 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-base: 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-slow: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  /* Typography - Friendly */
+  font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  
+  /* Font rendering */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, #FF5F6D 0%, #FFC371 25%, #47E5BC 50%, #6A82FB 75%, #FF5F6D 100%);
+  background-size: 400% 400%;
+  animation: rainbowGradient 15s ease infinite;
+  position: relative;
+}
+
+/* Animated Rainbow Background */
+@keyframes rainbowGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating Color Blobs */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  animation: float 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--color-pastel-pink) 0%, transparent 70%);
+  top: -200px;
+  left: -200px;
+  animation-delay: 0s;
+}
+
+body::after {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--color-pastel-blue) 0%, transparent 70%);
+  bottom: -250px;
+  right: -250px;
+  animation-delay: 5s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--color-rainbow-red), var(--color-rainbow-blue));
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--color-rainbow-orange), var(--color-rainbow-mint));
+}
+
+/* Selection */
+::selection {
+  background: var(--color-pastel-pink);
+  color: var(--color-text-primary);
+}
+
+/* Focus Styles */
+:focus-visible {
+  outline: 3px solid var(--color-rainbow-blue);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Button Reset */
+button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Input Reset */
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+/* Links */
+a {
+  color: var(--color-rainbow-blue);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-rainbow-mint);
+}
+
+/* Utility Classes */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+
+/* ============================================
+   Dark Theme - Enhanced Rainbow Night Mode
+   ============================================ */
+
+[data-theme="dark"] {
+  /* Vibrant rainbow colors for dark mode */
+  --color-rainbow-red: #FF6B9D;
+  --color-rainbow-orange: #FFB366;
+  --color-rainbow-mint: #7BFFC4;
+  --color-rainbow-blue: #6B8FE8;
+  
+  /* Brighter Pastel Colors for contrast */
+  --color-pastel-blue: #7BA3FF;
+  --color-pastel-pink: #FFB3C6;
+  --color-pastel-mint: #7BFFC4;
+  --color-pastel-purple: #C4A3FF;
+  --color-pastel-yellow: #FFE699;
+  
+  /* Darker, richer background */
+  --color-bg-primary: #0F0F1E;
+  --color-bg-secondary: #14142A;
+  --color-surface: rgba(20, 20, 35, 0.95);
+  --color-surface-light: rgba(30, 30, 50, 0.8);
+  
+  /* High contrast text */
+  --color-text-primary: #F0F0F8;
+  --color-text-secondary: #C8C8E0;
+  --color-text-muted: #9090B0;
+  
+  /* Glowing borders */
+  --color-border: rgba(123, 255, 196, 0.2);
+  --color-divider: rgba(123, 255, 196, 0.1);
+  
+  /* Enhanced glowing shadows */
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 36px rgba(0, 0, 0, 0.7);
+  --shadow-xl: 0 16px 56px rgba(0, 0, 0, 0.8);
+  --shadow-rainbow: 0 8px 32px rgba(255, 107, 157, 0.5);
+  --shadow-colorful: 0 4px 24px rgba(123, 255, 196, 0.4);
+}
+
+/* Dark Theme Body - Deeper gradient */
+[data-theme="dark"] body {
+  background: linear-gradient(135deg, #0F0F1E 0%, #14142A 25%, #1A1A36 50%, #0F0F1E 75%, #14142A 100%);
+  background-size: 400% 400%;
+}
+
+/* Dark Theme Floating Blobs - More vibrant */
+[data-theme="dark"] body::before {
+  background: radial-gradient(circle, rgba(255, 107, 157, 0.25) 0%, transparent 70%);
+  filter: blur(100px);
+}
+
+[data-theme="dark"] body::after {
+  background: radial-gradient(circle, rgba(123, 255, 196, 0.25) 0%, transparent 70%);
+  filter: blur(100px);
+}
+
+/* Dark Theme Scrollbar - Glowing */
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: rgba(20, 20, 35, 0.9);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #FF6B9D, #7BFFC4);
+  border-color: rgba(20, 20, 35, 0.9);
+  box-shadow: 0 0 8px rgba(123, 255, 196, 0.3);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #FFB366, #6B8FE8);
+  box-shadow: 0 0 12px rgba(123, 255, 196, 0.5);
+}
+
+/* Dark Theme Selection - Glowing */
+[data-theme="dark"] ::selection {
+  background: rgba(123, 255, 196, 0.3);
+  color: var(--color-text-primary);
+}

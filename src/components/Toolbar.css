@@ -1,0 +1,132 @@
+/**
+ * Toolbar - Vertical Sidebar (Canva-inspired)
+ * Colorful tool buttons in left sidebar
+ */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.toolbar-divider {
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-divider), transparent);
+  margin: 8px 0;
+}
+
+/* Colorful Icon Buttons */
+.toolbar-btn {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: white;
+  border: 2px solid rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient backgrounds for each button */
+.toolbar-btn:nth-child(1) {
+  background: linear-gradient(135deg, #FF6B9D, #C06C84);
+}
+
+.toolbar-btn:nth-child(2) {
+  background: linear-gradient(135deg, #FFA07A, #FF7F50);
+}
+
+.toolbar-btn:nth-child(3) {
+  background: linear-gradient(135deg, #98D8C8, #6BCF7F);
+}
+
+.toolbar-btn:nth-child(4) {
+  background: linear-gradient(135deg, #FFD93D, #F6C90E);
+}
+
+.toolbar-btn:nth-child(5) {
+  background: linear-gradient(135deg, #A8E6CF, #56CCF2);
+}
+
+.toolbar-btn:nth-child(6) {
+  background: linear-gradient(135deg, #B4A7D6, #8E7CC3);
+}
+
+.toolbar-btn:nth-child(7) {
+  background: linear-gradient(135deg, #FF9AA2, #FFB7B2);
+}
+
+.toolbar-btn:nth-child(9) {
+  background: linear-gradient(135deg, #667EEA, #764BA2);
+}
+
+.toolbar-btn:nth-child(10) {
+  background: linear-gradient(135deg, #F093FB, #F5576C);
+}
+
+.toolbar-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  border-color: transparent;
+}
+
+.toolbar-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.toolbar-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.toolbar-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .toolbar-btn {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .toolbar-icon {
+    font-size: 1.5rem;
+  }
+  
+  .toolbar-label {
+    font-size: 0.5625rem;
+  }
+}
+
+
+/* ============================================
+   Dark Theme - Enhanced
+   ============================================ */
+
+[data-theme="dark"] .toolbar-divider {
+  background: linear-gradient(90deg, transparent, rgba(123, 255, 196, 0.2), transparent);
+}
+
+/* Buttons keep vibrant gradients with enhanced shadows */
+[data-theme="dark"] .toolbar-btn {
+  border-color: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .toolbar-btn:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
